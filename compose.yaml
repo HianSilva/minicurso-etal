@@ -1,0 +1,9 @@
+services:
+  postgres:
+    image: postgres:17
+    environment:
+      POSTGRES_DB: tarefas
+      POSTGRES_USER: tarefas
+      POSTGRES_PASSWORD: tarefas
+    ports:
+      - "5432:5432"
