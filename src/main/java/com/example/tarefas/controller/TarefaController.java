@@ -2,8 +2,11 @@ package com.example.tarefas.controller;
 
 import java.util.List;
 
-import com.example.tarefas.model.Tarefa;
+import com.example.tarefas.dto.TarefaRequest;
+import com.example.tarefas.dto.TarefaResponse;
 import com.example.tarefas.service.TarefaService;
+
+import jakarta.validation.Valid;
 
 import org.springframework.http.HttpStatus;
 import org.springframework.web.bind.annotation.DeleteMapping;
@@ -27,24 +30,24 @@ public class TarefaController {
 	}
 
 	@GetMapping
-	public List<Tarefa> listar() {
+	public List<TarefaResponse> listar() {
 		return service.listar();
 	}
 
 	@GetMapping("/{id}")
-	public Tarefa buscar(@PathVariable Long id) {
+	public TarefaResponse buscar(@PathVariable Long id) {
 		return service.buscar(id);
 	}
 
 	@PostMapping
 	@ResponseStatus(HttpStatus.CREATED)
-	public Tarefa criar(@RequestBody Tarefa tarefa) {
-		return service.criar(tarefa);
+	public TarefaResponse criar(@Valid @RequestBody TarefaRequest req) {
+		return service.criar(req);
 	}
 
 	@PutMapping("/{id}")
-	public Tarefa atualizar(@PathVariable Long id, @RequestBody Tarefa tarefa) {
-		return service.atualizar(id, tarefa);
+	public TarefaResponse atualizar(@PathVariable Long id, @Valid @RequestBody TarefaRequest req) {
+		return service.atualizar(id, req);
 	}
 
 	@DeleteMapping("/{id}")
