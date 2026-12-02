@@ -1,0 +1,143 @@
+{
+  "info": {
+    "name": "Tarefas",
+    "description": "API do minicurso. Base em http://localhost:8080. O POST e o PUT enviam TarefaRequest. A resposta de sucesso é TarefaResponse.",
+    "schema": "https://schema.getpostman.com/json/collection/v2.1.0/collection.json"
+  },
+  "variable": [
+    {
+      "key": "baseUrl",
+      "value": "http://localhost:8080"
+    },
+    {
+      "key": "id",
+      "value": "1"
+    }
+  ],
+  "item": [
+    {
+      "name": "Olá",
+      "request": {
+        "method": "GET",
+        "header": [],
+        "url": "{{baseUrl}}/ola",
+        "description": "Primeiro endpoint. Responde 200 com o texto Olá, Spring!."
+      }
+    },
+    {
+      "name": "Tarefas",
+      "item": [
+        {
+          "name": "Listar tarefas",
+          "request": {
+            "method": "GET",
+            "header": [],
+            "url": "{{baseUrl}}/tarefas",
+            "description": "GET /tarefas. Responde 200 com a lista."
+          }
+        },
+        {
+          "name": "Buscar tarefa",
+          "request": {
+            "method": "GET",
+            "header": [],
+            "url": "{{baseUrl}}/tarefas/{{id}}",
+            "description": "GET /tarefas/{id}. Responde 200 ou 404."
+          }
+        },
+        {
+          "name": "Criar tarefa",
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"titulo\": \"Estudar Spring\",\n  \"descricao\": \"Ler o guia\",\n  \"concluida\": false\n}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            },
+            "url": "{{baseUrl}}/tarefas",
+            "description": "POST /tarefas. Responde 201 com a tarefa criada."
+          }
+        },
+        {
+          "name": "Atualizar tarefa",
+          "request": {
+            "method": "PUT",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"titulo\": \"Estudar JPA\",\n  \"descricao\": \"Ler o guia\",\n  \"concluida\": true\n}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            },
+            "url": "{{baseUrl}}/tarefas/{{id}}",
+            "description": "PUT /tarefas/{id}. Responde 200 ou 404."
+          }
+        },
+        {
+          "name": "Apagar tarefa",
+          "request": {
+            "method": "DELETE",
+            "header": [],
+            "url": "{{baseUrl}}/tarefas/{{id}}",
+            "description": "DELETE /tarefas/{id}. Responde 204 ou 404."
+          }
+        }
+      ]
+    },
+    {
+      "name": "Erros",
+      "item": [
+        {
+          "name": "Criar com título vazio",
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"titulo\": \"\"\n}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            },
+            "url": "{{baseUrl}}/tarefas",
+            "description": "POST /tarefas com título em branco. Responde 400. erros.titulo = O título é obrigatório."
+          }
+        },
+        {
+          "name": "Buscar id inexistente",
+          "request": {
+            "method": "GET",
+            "header": [],
+            "url": "{{baseUrl}}/tarefas/99",
+            "description": "GET /tarefas/99. Responde 404. detail = Tarefa 99 não encontrada."
+          }
+        }
+      ]
+    }
+  ]
+}
